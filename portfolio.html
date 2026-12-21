@@ -56,6 +56,13 @@
 </button>
 </article>
 <article class="artwork-card">
+<button class="artwork-open" type="button" onclick="document.getElementById('artwork-sprinkle-mountain').showModal()" aria-label="View Sprinkle Mountain artwork details">
+<span class="artwork-image"><img src="assets/Sprinkle Mountain Print.webp" alt="Sprinkle Mountain, an original oil painting"></span>
+<span class="artwork-title">Sprinkle Mountain</span>
+<span class="artwork-meta">Oil on canvas · 4 × 5 inches</span>
+</button>
+</article>
+<article class="artwork-card">
 <button class="artwork-open" type="button" onclick="document.getElementById('artwork-little-ocean-friend').showModal()" aria-label="View Little Ocean Friend artwork details">
 <span class="artwork-image"><img src="assets/Little Ocean Friend Print.webp" alt="Little Ocean Friend, an original oil painting"></span>
 <span class="artwork-title">Little Ocean Friend</span>
@@ -70,6 +77,20 @@
 </button>
 </article>
 </div>
+
+<dialog class="artwork-dialog" id="artwork-sprinkle-mountain" aria-labelledby="sprinkle-mountain-title">
+<div class="artwork-dialog-inner">
+<form method="dialog"><button class="artwork-close" aria-label="Close artwork details">×</button></form>
+<div>
+<div class="artwork-dialog-image"><img src="assets/Sprinkle Mountain Print.webp" alt="Sprinkle Mountain, main artwork image"></div>
+<div class="artwork-thumbnails" aria-label="More views of Sprinkle Mountain">
+<button type="button" class="artwork-thumbnail active" aria-label="Show print image" aria-pressed="true" data-gallery-image="assets/Sprinkle Mountain Print.webp"><img src="assets/Sprinkle Mountain Print.webp" alt=""></button>
+<button type="button" class="artwork-thumbnail" aria-label="Show additional image 1" aria-pressed="false" data-gallery-image="assets/Sprinkle mountain 1.webp"><img src="assets/Sprinkle mountain 1.webp" alt=""></button>
+</div>
+</div>
+<div class="artwork-dialog-copy"><div class="eyebrow">Original artwork</div><h2 id="sprinkle-mountain-title">Sprinkle Mountain</h2><p class="artwork-meta">Oil on canvas · 4 × 5 inches · October 2026</p><p>Mini donuts for mini hands. It's hard to have a bad day when life tastes this sweet</p></div>
+</div>
+</dialog>
 
 <dialog class="artwork-dialog" id="artwork-little-ocean-friend" aria-labelledby="little-ocean-friend-title">
 <div class="artwork-dialog-inner">
