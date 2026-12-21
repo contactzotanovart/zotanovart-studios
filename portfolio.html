@@ -56,6 +56,13 @@
 </button>
 </article>
 <article class="artwork-card">
+<button class="artwork-open" type="button" onclick="document.getElementById('artwork-little-ocean-friend').showModal()" aria-label="View Little Ocean Friend artwork details">
+<span class="artwork-image"><img src="assets/Little Ocean Friend Print.webp" alt="Little Ocean Friend, an original oil painting"></span>
+<span class="artwork-title">Little Ocean Friend</span>
+<span class="artwork-meta">Oil on canvas panel · 5 × 5 inches</span>
+</button>
+</article>
+<article class="artwork-card">
 <button class="artwork-open" type="button" onclick="document.getElementById('artwork-bakers-dozen').showModal()" aria-label="View Baker's Dozen artwork details">
 <span class="artwork-image"><img src="assets/Bakers Dozen Print.webp" alt="Baker's Dozen, an original oil painting"></span>
 <span class="artwork-title">Baker's Dozen</span>
@@ -63,6 +70,20 @@
 </button>
 </article>
 </div>
+
+<dialog class="artwork-dialog" id="artwork-little-ocean-friend" aria-labelledby="little-ocean-friend-title">
+<div class="artwork-dialog-inner">
+<form method="dialog"><button class="artwork-close" aria-label="Close artwork details">×</button></form>
+<div>
+<div class="artwork-dialog-image"><img src="assets/Little Ocean Friend Print.webp" alt="Little Ocean Friend, main artwork image"></div>
+<div class="artwork-thumbnails" aria-label="More views of Little Ocean Friend">
+<button type="button" class="artwork-thumbnail active" aria-label="Show print image" aria-pressed="true" data-gallery-image="assets/Little Ocean Friend Print.webp"><img src="assets/Little Ocean Friend Print.webp" alt=""></button>
+<button type="button" class="artwork-thumbnail" aria-label="Show additional image 1" aria-pressed="false" data-gallery-image="assets/Little Ocean Friend 1.webp"><img src="assets/Little Ocean Friend 1.webp" alt=""></button>
+</div>
+</div>
+<div class="artwork-dialog-copy"><div class="eyebrow">Original artwork</div><h2 id="little-ocean-friend-title">Little Ocean Friend</h2><p class="artwork-meta">Oil on canvas panel · 5 × 5 inches · November 2026</p><p>A tribute piece to my favorite sea creature, the ocean puppy. Sorry, I mean the harbor seal. Who could spot the difference?</p></div>
+</div>
+</dialog>
 
 <dialog class="artwork-dialog" id="artwork-sunday-morning" aria-labelledby="sunday-morning-title">
 <div class="artwork-dialog-inner">
