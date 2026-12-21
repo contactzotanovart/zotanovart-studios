@@ -56,6 +56,13 @@
 </button>
 </article>
 <article class="artwork-card">
+<button class="artwork-open" type="button" onclick="document.getElementById('artwork-gathering-the-magic').showModal()" aria-label="View Gathering the Magic artwork details">
+<span class="artwork-image"><img src="assets/MTG Print.webp" alt="Gathering the Magic, an original oil painting"></span>
+<span class="artwork-title">Gathering the Magic</span>
+<span class="artwork-meta">Oil on canvas · 4 × 5 inches</span>
+</button>
+</article>
+<article class="artwork-card">
 <button class="artwork-open" type="button" onclick="document.getElementById('artwork-sprinkle-mountain').showModal()" aria-label="View Sprinkle Mountain artwork details">
 <span class="artwork-image"><img src="assets/Sprinkle Mountain Print.webp" alt="Sprinkle Mountain, an original oil painting"></span>
 <span class="artwork-title">Sprinkle Mountain</span>
@@ -77,6 +84,19 @@
 </button>
 </article>
 </div>
+
+<dialog class="artwork-dialog" id="artwork-gathering-the-magic" aria-labelledby="gathering-the-magic-title">
+<div class="artwork-dialog-inner">
+<form method="dialog"><button class="artwork-close" aria-label="Close artwork details">×</button></form>
+<div>
+<div class="artwork-dialog-image"><img src="assets/MTG Print.webp" alt="Gathering the Magic, main artwork image"></div>
+<div class="artwork-thumbnails" aria-label="More views of Gathering the Magic">
+<button type="button" class="artwork-thumbnail active" aria-label="Show print image" aria-pressed="true" data-gallery-image="assets/MTG Print.webp"><img src="assets/MTG Print.webp" alt=""></button>
+</div>
+</div>
+<div class="artwork-dialog-copy"><div class="eyebrow">Original artwork</div><h2 id="gathering-the-magic-title">Gathering the Magic</h2><p class="artwork-meta">Oil on canvas · 4 × 5 inches · December 2026</p><p>A gift made for a family member with a deep personal history. Between kitchen table rematches Christmas evening and collecting cards for each other, this piece symbolizes the loss of an era. A solemn feeling of loss, time slipping by, and a potential for rekindling between strangers. Here's to you, friend.</p></div>
+</div>
+</dialog>
 
 <dialog class="artwork-dialog" id="artwork-sprinkle-mountain" aria-labelledby="sprinkle-mountain-title">
 <div class="artwork-dialog-inner">
