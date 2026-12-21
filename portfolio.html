@@ -56,6 +56,13 @@
 </button>
 </article>
 <article class="artwork-card">
+<button class="artwork-open" type="button" onclick="document.getElementById('artwork-sweet-layers').showModal()" aria-label="View Sweet Layers artwork details">
+<span class="artwork-image"><img src="assets/Sweet Layers Print.webp" alt="Sweet Layers, an original oil painting magnet"></span>
+<span class="artwork-title">Sweet Layers</span>
+<span class="artwork-meta">Oil on canvas magnet · 6 × 6 inches</span>
+</button>
+</article>
+<article class="artwork-card">
 <button class="artwork-open" type="button" onclick="document.getElementById('artwork-gathering-the-magic').showModal()" aria-label="View Gathering the Magic artwork details">
 <span class="artwork-image"><img src="assets/MTG Print.webp" alt="Gathering the Magic, an original oil painting"></span>
 <span class="artwork-title">Gathering the Magic</span>
@@ -84,6 +91,21 @@
 </button>
 </article>
 </div>
+
+<dialog class="artwork-dialog" id="artwork-sweet-layers" aria-labelledby="sweet-layers-title">
+<div class="artwork-dialog-inner">
+<form method="dialog"><button class="artwork-close" aria-label="Close artwork details">×</button></form>
+<div>
+<div class="artwork-dialog-image"><img src="assets/Sweet Layers Print.webp" alt="Sweet Layers, main artwork image"></div>
+<div class="artwork-thumbnails" aria-label="More views of Sweet Layers">
+<button type="button" class="artwork-thumbnail active" aria-label="Show print image" aria-pressed="true" data-gallery-image="assets/Sweet Layers Print.webp"><img src="assets/Sweet Layers Print.webp" alt=""></button>
+<button type="button" class="artwork-thumbnail" aria-label="Show additional image 1" aria-pressed="false" data-gallery-image="assets/Sweet Layers 1.webp"><img src="assets/Sweet Layers 1.webp" alt=""></button>
+<button type="button" class="artwork-thumbnail" aria-label="Show additional image 2" aria-pressed="false" data-gallery-image="assets/Sweet Layers 2.jpg"><img src="assets/Sweet Layers 2.jpg" alt=""></button>
+</div>
+</div>
+<div class="artwork-dialog-copy"><div class="eyebrow">Original artwork</div><h2 id="sweet-layers-title">Sweet Layers</h2><p class="artwork-meta">Oil on canvas magnet · 6 × 6 inches · December 2026</p><p>Decadent layers of sweet yet tart strawberries, glistening strawberry syrup, and velvety whip cream to satisfy all those mid day cravings and fuel the soul.</p></div>
+</div>
+</dialog>
 
 <dialog class="artwork-dialog" id="artwork-gathering-the-magic" aria-labelledby="gathering-the-magic-title">
 <div class="artwork-dialog-inner">
