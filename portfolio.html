@@ -56,6 +56,15 @@
 </button>
 </article>
 </div>
+
+<article class="artwork-card">
+<button class="artwork-open" type="button" onclick="document.getElementById('artwork-bakers-dozen').showModal()" aria-label="View Baker's Dozen artwork details">
+<span class="artwork-image"><img src="assets/Bakers Dozen Print.webp" alt="Baker's Dozen, an original oil painting"></span>
+<span class="artwork-title">Baker's Dozen</span>
+<span class="artwork-meta">Oil on canvas · 10 × 10 inches</span>
+</button>
+</article>
+
 <dialog class="artwork-dialog" id="artwork-sunday-morning" aria-labelledby="sunday-morning-title">
 <div class="artwork-dialog-inner">
 <form method="dialog"><button class="artwork-close" aria-label="Close artwork details">×</button></form>
@@ -166,6 +175,20 @@
 </div>
 </div>
 <div class="artwork-dialog-copy"><div class="eyebrow">Original artwork</div><h2 id="donut-time-title">Donut Time</h2><p class="artwork-meta">Oil on canvas · 5 × 7 inches</p><p>All good things in life are donut shaped. So is Thor. Thats all.</p></div>
+</div>
+</dialog>
+
+<dialog class="artwork-dialog" id="artwork-bakers-dozen" aria-labelledby="bakers-dozen-title">
+<div class="artwork-dialog-inner">
+<form method="dialog"><button class="artwork-close" aria-label="Close artwork details">×</button></form>
+<div>
+<div class="artwork-dialog-image"><img src="assets/Bakers Dozen Print.webp" alt="Baker's Dozen, main artwork image"></div>
+<div class="artwork-thumbnails" aria-label="More views of Baker's Dozen">
+<button type="button" class="artwork-thumbnail active" aria-label="Show print image" aria-pressed="true" data-gallery-image="assets/Bakers Dozen Print.webp"><img src="assets/Bakers Dozen Print.webp" alt=""></button>
+<button type="button" class="artwork-thumbnail" aria-label="Show additional image 1" aria-pressed="false" data-gallery-image="assets/Bakers Dozen 1.webp"><img src="assets/Bakers Dozen 1.webp" alt=""></button>
+</div>
+</div>
+<div class="artwork-dialog-copy"><div class="eyebrow">Original artwork</div><h2 id="bakers-dozen-title">Baker's Dozen</h2><p class="artwork-meta">Oil on canvas · 10 × 10 inches · November 2026</p><p>This painting is a throwback to my childhood. As many of my paintings are, this is an homage to those memories left behind by years of taxes, employment, and adult responsibilities. My best memories of a Saturday morning include meeting up with friends of the family at the local mom and pop donut shop. The colors reflecting back at me from inside the glass case, eager to taste the melting sweet flavor I woke up excited for. The way a fresh baked donut feels like a pillow of pure bliss with every bite.</p><p>This painting is made with that feeling in mind. From my memory to your eyes, a gift, to all those who never stopped being curious.</p></div>
 </div>
 </dialog>
 <style>
