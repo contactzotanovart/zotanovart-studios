@@ -246,6 +246,6 @@ main[id]{scroll-margin-top:120px}
 .policy-copy p,.policy-copy li{color:var(--muted)}
 .policy-copy a,.privacy-note a{text-decoration:underline;text-underline-offset:3px}
 .policy-copy ul{padding-left:1.4rem}
-.footer-policy-links{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px;padding-top:18px;border-top:1px solid #8e5d4c}
+.footer-policy-links{display:flex;flex-wrap:wrap;justify-content:center;text-align:center;gap:10px 24px;margin-top:26px;padding-top:18px;border-top:1px solid #8e5d4c}
 .footer-policy-links a{color:#ead2b7;text-decoration:underline;text-underline-offset:3px}
 .privacy-note{font-size:.86rem;color:var(--muted)}
