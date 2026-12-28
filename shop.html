@@ -21,10 +21,19 @@
     .shop-group-heading p{margin:0;color:var(--muted);font-size:.82rem}
     .shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
     .shop-card{min-width:0;background:#fffaf1;border:1px solid #e6c9a9;border-radius:5px;overflow:hidden;box-shadow:0 10px 28px rgba(64,1,1,.055)}
-    .shop-card-open{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}\n    .shop-card-open:focus-visible{outline:3px solid var(--fire);outline-offset:-5px}\n    .shop-card-media{position:relative;display:grid;place-items:center;aspect-ratio:5/4;padding:18px;background:#f4e5d1;overflow:hidden}
-    .shop-card-media.painting{background:radial-gradient(ellipse at 50% 40%,#fff8eb 0,#f2dfc6 72%)}
+    .shop-card-open{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
+    .shop-card-open:focus-visible{outline:3px solid var(--fire);outline-offset:-5px}
+    .shop-card-media{position:relative;display:grid;place-items:center;aspect-ratio:5/4;padding:18px;background:#f4e5d1;overflow:hidden}
+    .shop-card-media.painting{background:radial-gradient(ellipse at 50% 40%,#fff8eb 0,#f2dfc6 72%);height:auto;min-height:0;aspect-ratio:5/4;box-sizing:border-box;}
+    .shop-card-media.painting img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;}
     .shop-card-media img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 9px 12px rgba(64,1,1,.13))}
-    .shop-card-media.painting{padding:26px 34px}\n    .shop-card-media.painting img{max-width: min(100%, 360px);max-height: min(100%, 300px)}\n    .artwork-dialog-image{height:clamp(220px,38vh,360px);min-height:0}\n    .artwork-dialog-image img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}\n    @media(max-width:850px){.artwork-dialog-image{height:clamp(210px,34vh,300px)}}\n    @media(max-width:560px){.shop-card-media.painting{padding:18px}.shop-card-media.painting img{max-width:100%;max-height:100%}.artwork-dialog-image{height:clamp(190px,30vh,250px)}}\n    /* Keep product dialogs compact and prevent artwork from forcing overflow. */
+    .shop-card-media.painting{padding:26px 34px}
+    .shop-card-media.painting img{max-width: min(100%, 360px);max-height: min(100%, 300px)}
+    .artwork-dialog-image{height:clamp(220px,38vh,360px);min-height:0}
+    .artwork-dialog-image img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+    @media(max-width:850px){.artwork-dialog-image{height:clamp(210px,34vh,300px)}}
+    @media(max-width:560px){.shop-card-media.painting{padding:18px}.shop-card-media.painting img{max-width:100%;max-height:100%}.artwork-dialog-image{height:clamp(190px,30vh,250px)}}
+    /* Keep product dialogs compact and prevent artwork from forcing overflow. */
     dialog.artwork-dialog{box-sizing:border-box!important;width:min(900px,calc(100vw - 32px))!important;max-width:900px!important;max-height:90vh!important;overflow:auto!important}
     dialog.artwork-dialog .artwork-dialog-inner{box-sizing:border-box;width:100%;min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px}
     dialog.artwork-dialog .artwork-dialog-inner>div{min-width:0}
@@ -47,7 +56,9 @@
     .shop-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid #ead9c5}
     .shop-price{color:var(--paprika);font:500 1.2rem 'Playfair Display',serif}
     .shop-draft-label{color:#795b4b;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-    .shop-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(64,1,1,.11)}\n    .shop-card{transition:transform .2s ease,box-shadow .2s ease}\n    .shop-note{max-width:760px;margin:0 auto;background:#f8ead7;border:1px solid #e8c7a4;border-left:4px solid var(--flame);padding:18px 22px;color:#695044;font-size:.86rem}
+    .shop-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(64,1,1,.11)}
+    .shop-card{transition:transform .2s ease,box-shadow .2s ease}
+    .shop-note{max-width:760px;margin:0 auto;background:#f8ead7;border:1px solid #e8c7a4;border-left:4px solid var(--flame);padding:18px 22px;color:#695044;font-size:.86rem}
     .shop-note strong{color:var(--paprika)}
     @media(max-width:650px){.shop-grid{grid-template-columns:1fr;gap:20px}.shop-group-heading{align-items:flex-start;flex-direction:column}.shop-card-description{min-height:0}}
   </style>
@@ -154,11 +165,6 @@
           <form method="dialog"><button class="artwork-close" aria-label="Close product details">×</button></form>
           <div>
             <div class="artwork-dialog-image"><img src="assets/DSC_0418_neutral-2.png" alt="Sunday Morning, main artwork view"></div>
-            <div class="artwork-thumbnails" aria-label="More views of Sunday Morning">
-              <button type="button" class="artwork-thumbnail active" aria-label="Show main image" aria-pressed="true" data-gallery-image="assets/DSC_0418_neutral-2.png"><img src="assets/DSC_0418_neutral-2.png" alt=""></button>
-              <button type="button" class="artwork-thumbnail" aria-label="Show additional view 1" aria-pressed="false" data-gallery-image="assets/Sunday Morning 1.webp"><img src="assets/Sunday Morning 1.webp" alt=""></button>
-              <button type="button" class="artwork-thumbnail" aria-label="Show additional view 2" aria-pressed="false" data-gallery-image="assets/Sunday Morning 2.webp"><img src="assets/Sunday Morning 2.webp" alt=""></button>
-            </div>
           </div>
           <div class="artwork-dialog-copy"><div class="eyebrow">A singular studio original</div><h2 id="shop-sunday-title">Sunday Morning</h2><p class="artwork-meta">Oil on canvas · 5 × 7 inches</p><p>A personal favorite among my collection. Sunday Morning is reminiscent of early mornings spent with friends and family, the smell of coffee in the air and the soft pillowy bite of a fresh donut from the local bakery. From my brush to your eyes, I deliver to you my perspective of a well spent Sunday Morning.</p><p><strong>A singular original:</strong> this is the only original of its kind. Once it finds its home, this exact piece will not be recreated.</p><p class="artwork-meta">Price and availability to be confirmed.</p></div>
         </div>
@@ -168,10 +174,6 @@
           <form method="dialog"><button class="artwork-close" aria-label="Close product details">×</button></form>
           <div>
             <div class="artwork-dialog-image"><img src="assets/Bakers Dozen Print.webp" alt="Baker's Dozen, main artwork view"></div>
-            <div class="artwork-thumbnails" aria-label="More views of Baker's Dozen">
-              <button type="button" class="artwork-thumbnail active" aria-label="Show main image" aria-pressed="true" data-gallery-image="assets/Bakers Dozen Print.webp"><img src="assets/Bakers Dozen Print.webp" alt=""></button>
-              <button type="button" class="artwork-thumbnail" aria-label="Show additional view 1" aria-pressed="false" data-gallery-image="assets/Bakers Dozen 1.webp"><img src="assets/Bakers Dozen 1.webp" alt=""></button>
-            </div>
           </div>
           <div class="artwork-dialog-copy"><div class="eyebrow">A singular studio original</div><h2 id="shop-bakers-title">Baker's Dozen</h2><p class="artwork-meta">Oil on canvas · 10 × 10 inches · November 2026</p><p>This painting is a throwback to my childhood. As many of my paintings are, this is an homage to those memories left behind by years of taxes, employment, and adult responsibilities. My best memories of a Saturday morning include meeting up with friends of the family at the local mom and pop donut shop. The colors reflecting back at me from inside the glass case, eager to taste the melting sweet flavor I woke up excited for. The way a fresh baked donut feels like a pillow of pure bliss with every bite.</p><p>This painting is made with that feeling in mind. From my memory to your eyes, a gift to all those who never stopped being curious.</p><p><strong>A singular original:</strong> this is the only original of its kind. Once it finds its home, this exact piece will not be recreated.</p><p class="artwork-meta">Price and availability to be confirmed.</p></div>
         </div>
@@ -207,20 +209,5 @@
     <div class="copyright">© 2026 Zotanovart Studios. All rights reserved.</div>
   </div>
 </footer>
-
-      <script>
-        document.querySelectorAll('.artwork-thumbnail').forEach(function(button){
-          button.addEventListener('click',function(){
-            var gallery=button.closest('dialog');
-            var main=button.closest('.artwork-thumbnails').previousElementSibling.querySelector('img');
-            main.src=button.dataset.galleryImage;
-            gallery.querySelectorAll('.artwork-thumbnail').forEach(function(item){
-              var active=item===button;
-              item.classList.toggle('active',active);
-              item.setAttribute('aria-pressed',String(active));
-            });
-          });
-        });
-      </script>
 </body>
 </html>
