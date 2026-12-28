@@ -249,3 +249,66 @@ main[id]{scroll-margin-top:120px}
 .footer-policy-links{display:flex;flex-wrap:wrap;justify-content:center;text-align:center;gap:10px 24px;margin-top:26px;padding-top:18px;border-top:1px solid #8e5d4c}
 .footer-policy-links a{color:#ead2b7;text-decoration:underline;text-underline-offset:3px}
 .privacy-note{font-size:.86rem;color:var(--muted)}
+
+/* Shop detail dialog: hard bounds for artwork and text columns */
+dialog.artwork-dialog{
+  box-sizing:border-box!important;
+  width:min(860px,calc(100vw - 32px))!important;
+  max-width:calc(100vw - 32px)!important;
+  max-height:88vh!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+}
+dialog.artwork-dialog .artwork-dialog-inner{
+  box-sizing:border-box!important;
+  display:grid!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  grid-template-columns:minmax(0,340px) minmax(0,1fr)!important;
+  gap:24px!important;
+  padding:24px!important;
+}
+dialog.artwork-dialog .artwork-dialog-inner>div{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  max-width:100%!important;
+}
+dialog.artwork-dialog .artwork-dialog-image{
+  box-sizing:border-box!important;
+  display:grid!important;
+  place-items:center!important;
+  width:100%!important;
+  height:340px!important;
+  min-height:0!important;
+  max-width:100%!important;
+  padding:12px!important;
+  overflow:hidden!important;
+}
+dialog.artwork-dialog .artwork-dialog-image img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+}
+dialog.artwork-dialog .artwork-thumbnails{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  max-width:100%!important;
+}
+dialog.artwork-dialog .artwork-dialog-copy{
+  min-width:0!important;
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:700px){
+  dialog.artwork-dialog .artwork-dialog-inner{
+    grid-template-columns:minmax(0,1fr)!important;
+    padding:18px!important;
+  }
+  dialog.artwork-dialog .artwork-dialog-image{height:260px!important}
+}
