@@ -1,2 +1,163 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Zotanovart Studios — whimsical art inspired by color, nostalgia, and the everyday."><title>Shop | Zotanovart Studios</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="styles.css"></head><body>
-<a class="skip-link" href="#main-content">Skip to main content</a><div class="announcement">A little nostalgia, a little whimsy, and a world of wonder</div><header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html" aria-label="Zotanovart Studios home"><img class="brand-logo" src="assets/zotanovart-logo.svg" alt="Zotanovart Studios"></a><nav aria-label="Main navigation"><a class="" href="index.html">Home</a><a class="" href="about.html">About the Artist</a><a class="active" href="shop.html">Shop</a><a class="" href="portfolio.html">Portfolio</a><a class="" href="events.html">Upcoming Events</a><a class="" href="contact.html">Contact</a></nav></div></header><main id="main-content"><section class="page-hero"><div class="eyebrow">A new little corner is taking shape</div><h1 class="display">The <em>shop.</em></h1><p>Original paintings, art prints, and artful treasures are on their way.</p></section><section class="section paper"><div class="container"><div class="note" style="max-width:760px;margin:0 auto;text-align:center;padding:clamp(2rem,5vw,4rem)"><div class="eyebrow">Coming soon</div><h2 style="margin:.5rem 0 1rem">The shop is opening soon.</h2><p style="max-width:540px;margin:0 auto 1.5rem">I'm putting the finishing touches on the shop and can't wait to share original paintings, prints, and other artful finds with you. In the meantime, take a look through the portfolio to explore my work.</p><a class="button" href="portfolio.html">Explore the portfolio</a></div></div></section></main><footer class="footer"><div class="container"><div class="footer-grid"><div><h3>Zotanovart Studios 🍩</h3><p>A little wonder in the everyday.<br>Art, color, and a touch of whimsy.</p></div><div><h3>Explore</h3><div class="footer-links"><a href="shop.html">Shop</a><a href="portfolio.html">Portfolio</a><a href="about.html">About the Artist</a></div></div><div><h3>Say hello</h3><p>For artwork questions, exhibitions, or a friendly hello.</p><a href="contact.html">Visit the contact page →</a></div></div><div class="footer-policy-links"><a href="privacy.html">Privacy &amp; cookies</a><a href="terms.html">Website terms</a><a href="accessibility.html">Accessibility</a></div><div class="footer-flourish" aria-hidden="true">🍩 ✨ 🍩 ✨</div><div class="copyright">© 2026 Zotanovart Studios. All rights reserved.</div></div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Original paintings and artful little treasures from Zotanovart Studios.">
+  <title>Shop | Zotanovart Studios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .shop-intro{max-width:680px;margin:0 auto;text-align:center}
+    .shop-status{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid #d9b27f;border-radius:99px;background:#fff8ec;color:#730c02;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .shop-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#bf6a25}
+    .shop-filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:30px auto 42px}
+    .shop-filters a{padding:8px 16px;border:1px solid var(--line);border-radius:99px;color:var(--paprika);font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+    .shop-filters a:hover{background:#f6e2c8}
+    .shop-group{margin:0 0 68px}
+    .shop-group-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+    .shop-group-heading h2{margin:0;color:var(--wine);font:500 clamp(1.8rem,3.5vw,2.7rem)/1.1 'Playfair Display',serif}
+    .shop-group-heading p{margin:0;color:var(--muted);font-size:.82rem}
+    .shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+    .shop-card{min-width:0;background:#fffaf1;border:1px solid #e6c9a9;border-radius:5px;overflow:hidden;box-shadow:0 10px 28px rgba(64,1,1,.055)}
+    .shop-card-media{position:relative;display:grid;place-items:center;aspect-ratio:5/4;padding:18px;background:#f4e5d1;overflow:hidden}
+    .shop-card-media.painting{background:radial-gradient(ellipse at 50% 40%,#fff8eb 0,#f2dfc6 72%)}
+    .shop-card-media img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 12px rgba(64,1,1,.13))}
+    .shop-card-media.sticker-placeholder{background:radial-gradient(circle at 25% 25%,#f8d9b5 0,transparent 35%),radial-gradient(circle at 80% 70%,#edc6a6 0,transparent 36%),#f5e8d7}
+    .sticker-placeholder-inner{width:min(78%,330px);aspect-ratio:1.35;display:grid;place-items:center;text-align:center;padding:22px;border:1px dashed #bd8b62;border-radius:18px;background:rgba(255,248,236,.72);color:var(--paprika)}
+    .sticker-placeholder-inner .placeholder-ornament{font-size:2.1rem;line-height:1.2}
+    .sticker-placeholder-inner strong{display:block;margin-top:8px;font:500 1.2rem 'Playfair Display',serif}
+    .sticker-placeholder-inner small{display:block;margin-top:4px;color:var(--muted);font-size:.7rem}
+    .draft-ribbon{position:absolute;top:14px;left:14px;padding:6px 10px;background:var(--wine);color:#fff3df;border-radius:2px;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .shop-card-copy{padding:20px 22px 22px}
+    .shop-card-kicker{margin:0 0 5px;color:var(--fire);font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .shop-card h3{margin:0;color:var(--wine);font:500 clamp(1.35rem,2.5vw,1.8rem)/1.2 'Playfair Display',serif}
+    .shop-card-description{min-height:3.2em;margin:9px 0 15px;color:var(--muted);font-size:.87rem}
+    .shop-card-meta{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+    .shop-card-meta span{padding:5px 9px;border:1px solid #ead5bd;border-radius:99px;color:#76513e;font-size:.68rem}
+    .shop-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid #ead9c5}
+    .shop-price{color:var(--paprika);font:500 1.2rem 'Playfair Display',serif}
+    .shop-draft-label{color:#795b4b;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .shop-note{max-width:760px;margin:0 auto;background:#f8ead7;border:1px solid #e8c7a4;border-left:4px solid var(--flame);padding:18px 22px;color:#695044;font-size:.86rem}
+    .shop-note strong{color:var(--paprika)}
+    @media(max-width:650px){.shop-grid{grid-template-columns:1fr;gap:20px}.shop-group-heading{align-items:flex-start;flex-direction:column}.shop-card-description{min-height:0}}
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="announcement">A little nostalgia, a little whimsy, and a world of wonder</div>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="index.html" aria-label="Zotanovart Studios home"><img class="brand-logo" src="assets/zotanovart-logo.svg" alt="Zotanovart Studios"></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="about.html">About the Artist</a><a class="active" href="shop.html" aria-current="page">Shop</a><a href="portfolio.html">Portfolio</a><a href="events.html">Upcoming Events</a><a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <section class="page-hero">
+    <div class="eyebrow">Little treasures from the studio</div>
+    <h1 class="display">The <em>shop.</em></h1>
+    <p>Original paintings and artful little finds, made with color, curiosity, and a touch of whimsy.</p>
+  </section>
+  <section class="section paper">
+    <div class="container">
+      <div class="shop-intro">
+        <span class="shop-status">Private shop preview · Not open for orders</span>
+        <p class="intro" style="margin:20px auto 0">A first look at what's coming out of the studio. Product photos, final prices, and available quantities will be confirmed before the shop opens.</p>
+      </div>
+      <nav class="shop-filters" aria-label="Shop categories">
+        <a href="#originals">Original paintings</a><a href="#stickers">Stickers</a>
+      </nav>
+
+      <section class="shop-group" id="originals" aria-labelledby="originals-heading">
+        <div class="shop-group-heading">
+          <h2 id="originals-heading">One-of-a-kind originals</h2>
+          <p>Each painting is a little world of its own.</p>
+        </div>
+        <div class="shop-grid">
+          <article class="shop-card" data-product-type="original" data-sku="ORIG-SUNDAY-MORNING" data-square-item-id="">
+            <div class="shop-card-media painting">
+              <span class="draft-ribbon">Draft listing</span>
+              <img src="assets/DSC_0418_neutral-2.png" alt="Sunday Morning, original oil painting on canvas">
+            </div>
+            <div class="shop-card-copy">
+              <p class="shop-card-kicker">Original artwork</p>
+              <h3>Sunday Morning</h3>
+              <p class="shop-card-description">A little ode to slow mornings, fresh donuts, and the familiar comfort of coffee shared with friends and family.</p>
+              <div class="shop-card-meta"><span>Oil on canvas</span><span>5 × 7 inches</span><span>One of a kind</span></div>
+              <div class="shop-card-bottom"><span class="shop-price">Price to confirm</span><span class="shop-draft-label">Availability to confirm</span></div>
+            </div>
+          </article>
+
+          <article class="shop-card" data-product-type="original" data-sku="ORIG-BAKERS-DOZEN" data-square-item-id="">
+            <div class="shop-card-media painting">
+              <span class="draft-ribbon">Draft listing</span>
+              <img src="assets/Bakers Dozen Print.webp" alt="Baker's Dozen, original oil painting on canvas">
+            </div>
+            <div class="shop-card-copy">
+              <p class="shop-card-kicker">Original artwork</p>
+              <h3>Baker's Dozen</h3>
+              <p class="shop-card-description">A nostalgic trip to the neighborhood donut shop, painted for everyone who kept a little childhood wonder.</p>
+              <div class="shop-card-meta"><span>Oil on canvas</span><span>10 × 10 inches</span><span>One of a kind</span></div>
+              <div class="shop-card-bottom"><span class="shop-price">Price to confirm</span><span class="shop-draft-label">Availability to confirm</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="shop-group" id="stickers" aria-labelledby="stickers-heading">
+        <div class="shop-group-heading">
+          <h2 id="stickers-heading">Little bits of whimsy</h2>
+          <p>Small art, big personality.</p>
+        </div>
+        <div class="shop-grid">
+          <article class="shop-card" data-product-type="sticker" data-sku="STICKER-SINGLE-TBD" data-square-item-id="">
+            <div class="shop-card-media sticker-placeholder">
+              <span class="draft-ribbon">Photo needed</span>
+              <div class="sticker-placeholder-inner"><span><span class="placeholder-ornament">✦ ✧ ✦</span><strong>Sticker artwork</strong><small>Your product photo will go here</small></span></div>
+            </div>
+            <div class="shop-card-copy">
+              <p class="shop-card-kicker">Waterproof vinyl</p>
+              <h3>Studio Sticker</h3>
+              <p class="shop-card-description">A single waterproof art sticker. The final design, dimensions, and product photograph will be added before launch.</p>
+              <div class="shop-card-meta"><span>Self-fulfilled</span><span>Design to confirm</span></div>
+              <div class="shop-card-bottom"><span class="shop-price">Planned price: $5</span><span class="shop-draft-label">Stock to enter</span></div>
+            </div>
+          </article>
+
+          <article class="shop-card" data-product-type="sticker-bundle" data-sku="STICKER-BUNDLE-5" data-square-item-id="">
+            <div class="shop-card-media sticker-placeholder">
+              <span class="draft-ribbon">Photo needed</span>
+              <div class="sticker-placeholder-inner"><span><span class="placeholder-ornament">✦ ✧ ✦</span><strong>Sticker bundle</strong><small>Five designs · product photo to come</small></span></div>
+            </div>
+            <div class="shop-card-copy">
+              <p class="shop-card-kicker">A little collection</p>
+              <h3>Sticker Bundle · Set of 5</h3>
+              <p class="shop-card-description">A five-sticker assortment for collecting, gifting, and decorating all the little things.</p>
+              <div class="shop-card-meta"><span>5 waterproof stickers</span><span>Self-fulfilled</span></div>
+              <div class="shop-card-bottom"><span class="shop-price">Planned price: $20</span><span class="shop-draft-label">Stock to configure</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="shop-note"><strong>A note from the studio:</strong> This is a private design preview, not an active store. No products can be purchased from this page. Final photographs, prices, inventory, shipping settings, and checkout will be added and tested before launch.</div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><h3>Zotanovart Studios 🍩</h3><p>A little wonder in the everyday.<br>Art, color, and a touch of whimsy.</p></div>
+      <div><h3>Explore</h3><div class="footer-links"><a href="shop.html">Shop</a><a href="portfolio.html">Portfolio</a><a href="about.html">About the Artist</a></div></div>
+      <div><h3>Say hello</h3><p>For artwork questions, exhibitions, or a friendly hello.</p><a href="contact.html">Visit the contact page →</a></div>
+    </div>
+    <div class="footer-policy-links"><a href="privacy.html">Privacy &amp; cookies</a><a href="terms.html">Website terms</a><a href="accessibility.html">Accessibility</a></div>
+    <div class="footer-flourish" aria-hidden="true">🍩 ✨ 🍩 ✨</div>
+    <div class="copyright">© 2026 Zotanovart Studios. All rights reserved.</div>
+  </div>
+</footer>
+</body>
+</html>
