@@ -21,7 +21,7 @@
     .shop-group-heading p{margin:0;color:var(--muted);font-size:.82rem}
     .shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
     .shop-card{min-width:0;background:#fffaf1;border:1px solid #e6c9a9;border-radius:5px;overflow:hidden;box-shadow:0 10px 28px rgba(64,1,1,.055)}
-    .shop-card-media{position:relative;display:grid;place-items:center;aspect-ratio:5/4;padding:18px;background:#f4e5d1;overflow:hidden}
+    .shop-card-open{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}\n    .shop-card-open:focus-visible{outline:3px solid var(--fire);outline-offset:-5px}\n    .shop-card-media{position:relative;display:grid;place-items:center;aspect-ratio:5/4;padding:18px;background:#f4e5d1;overflow:hidden}
     .shop-card-media.painting{background:radial-gradient(ellipse at 50% 40%,#fff8eb 0,#f2dfc6 72%)}
     .shop-card-media img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 12px rgba(64,1,1,.13))}
     .shop-card-media.sticker-placeholder{background:radial-gradient(circle at 25% 25%,#f8d9b5 0,transparent 35%),radial-gradient(circle at 80% 70%,#edc6a6 0,transparent 36%),#f5e8d7}
@@ -39,7 +39,7 @@
     .shop-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid #ead9c5}
     .shop-price{color:var(--paprika);font:500 1.2rem 'Playfair Display',serif}
     .shop-draft-label{color:#795b4b;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-    .shop-note{max-width:760px;margin:0 auto;background:#f8ead7;border:1px solid #e8c7a4;border-left:4px solid var(--flame);padding:18px 22px;color:#695044;font-size:.86rem}
+    .shop-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(64,1,1,.11)}\n    .shop-card{transition:transform .2s ease,box-shadow .2s ease}\n    .shop-note{max-width:760px;margin:0 auto;background:#f8ead7;border:1px solid #e8c7a4;border-left:4px solid var(--flame);padding:18px 22px;color:#695044;font-size:.86rem}
     .shop-note strong{color:var(--paprika)}
     @media(max-width:650px){.shop-grid{grid-template-columns:1fr;gap:20px}.shop-group-heading{align-items:flex-start;flex-direction:column}.shop-card-description{min-height:0}}
   </style>
@@ -67,9 +67,6 @@
         <span class="shop-status">Private shop preview · Not open for orders</span>
         <p class="intro" style="margin:20px auto 0">A first look at what's coming out of the studio. Product photos, final prices, and available quantities will be confirmed before the shop opens.</p>
       </div>
-      <nav class="shop-filters" aria-label="Shop categories">
-        <a href="#originals">Original paintings</a><a href="#stickers">Stickers</a>
-      </nav>
 
       <section class="shop-group" id="originals" aria-labelledby="originals-heading">
         <div class="shop-group-heading">
@@ -77,7 +74,7 @@
           <p>Each painting is a little world of its own.</p>
         </div>
         <div class="shop-grid">
-          <article class="shop-card" data-product-type="original" data-sku="ORIG-SUNDAY-MORNING" data-square-item-id="">
+          <article class="shop-card" data-product-type="original" data-sku="ORIG-SUNDAY-MORNING" data-square-item-id=""><button class="shop-card-open" type="button" onclick="document.getElementById('shop-sunday-morning').showModal()" aria-label="View Sunday Morning details">
             <div class="shop-card-media painting">
               <span class="draft-ribbon">Draft listing</span>
               <img src="assets/DSC_0418_neutral-2.png" alt="Sunday Morning, original oil painting on canvas">
@@ -86,12 +83,12 @@
               <p class="shop-card-kicker">Original artwork</p>
               <h3>Sunday Morning</h3>
               <p class="shop-card-description">A little ode to slow mornings, fresh donuts, and the familiar comfort of coffee shared with friends and family.</p>
-              <div class="shop-card-meta"><span>Oil on canvas</span><span>5 × 7 inches</span><span>One of a kind</span></div>
-              <div class="shop-card-bottom"><span class="shop-price">Price to confirm</span><span class="shop-draft-label">Availability to confirm</span></div>
+              <div class="shop-card-meta"><span>Oil on canvas</span><span>5 × 7 inches</span><span>Singular studio original</span></div>
+              <div class="shop-card-bottom"><span class="shop-price">Price to confirm</span><span class="shop-draft-label">View details ↗</span></div>
             </div>
-          </article>
+          </button></article>
 
-          <article class="shop-card" data-product-type="original" data-sku="ORIG-BAKERS-DOZEN" data-square-item-id="">
+          <article class="shop-card" data-product-type="original" data-sku="ORIG-BAKERS-DOZEN" data-square-item-id=""><button class="shop-card-open" type="button" onclick="document.getElementById('shop-bakers-dozen').showModal()" aria-label="View Baker's Dozen details">
             <div class="shop-card-media painting">
               <span class="draft-ribbon">Draft listing</span>
               <img src="assets/Bakers Dozen Print.webp" alt="Baker's Dozen, original oil painting on canvas">
@@ -100,10 +97,10 @@
               <p class="shop-card-kicker">Original artwork</p>
               <h3>Baker's Dozen</h3>
               <p class="shop-card-description">A nostalgic trip to the neighborhood donut shop, painted for everyone who kept a little childhood wonder.</p>
-              <div class="shop-card-meta"><span>Oil on canvas</span><span>10 × 10 inches</span><span>One of a kind</span></div>
-              <div class="shop-card-bottom"><span class="shop-price">Price to confirm</span><span class="shop-draft-label">Availability to confirm</span></div>
+              <div class="shop-card-meta"><span>Oil on canvas</span><span>10 × 10 inches</span><span>Singular studio original</span></div>
+              <div class="shop-card-bottom"><span class="shop-price">Price to confirm</span><span class="shop-draft-label">View details ↗</span></div>
             </div>
-          </article>
+          </button></article>
         </div>
       </section>
 
@@ -113,7 +110,7 @@
           <p>Small art, big personality.</p>
         </div>
         <div class="shop-grid">
-          <article class="shop-card" data-product-type="sticker" data-sku="STICKER-SINGLE-TBD" data-square-item-id="">
+          <article class="shop-card" data-product-type="sticker" data-sku="STICKER-SINGLE-TBD" data-square-item-id=""><button class="shop-card-open" type="button" onclick="document.getElementById('shop-studio-sticker').showModal()" aria-label="View Studio Sticker details">
             <div class="shop-card-media sticker-placeholder">
               <span class="draft-ribbon">Photo needed</span>
               <div class="sticker-placeholder-inner"><span><span class="placeholder-ornament">✦ ✧ ✦</span><strong>Sticker artwork</strong><small>Your product photo will go here</small></span></div>
@@ -123,11 +120,11 @@
               <h3>Studio Sticker</h3>
               <p class="shop-card-description">A single waterproof art sticker. The final design, dimensions, and product photograph will be added before launch.</p>
               <div class="shop-card-meta"><span>Self-fulfilled</span><span>Design to confirm</span></div>
-              <div class="shop-card-bottom"><span class="shop-price">Planned price: $5</span><span class="shop-draft-label">Stock to enter</span></div>
+              <div class="shop-card-bottom"><span class="shop-price">Planned price: $5</span><span class="shop-draft-label">View details ↗</span></div>
             </div>
-          </article>
+          </button></article>
 
-          <article class="shop-card" data-product-type="sticker-bundle" data-sku="STICKER-BUNDLE-5" data-square-item-id="">
+          <article class="shop-card" data-product-type="sticker-bundle" data-sku="STICKER-BUNDLE-5" data-square-item-id=""><button class="shop-card-open" type="button" onclick="document.getElementById('shop-sticker-bundle').showModal()" aria-label="View Sticker Bundle details">
             <div class="shop-card-media sticker-placeholder">
               <span class="draft-ribbon">Photo needed</span>
               <div class="sticker-placeholder-inner"><span><span class="placeholder-ornament">✦ ✧ ✦</span><strong>Sticker bundle</strong><small>Five designs · product photo to come</small></span></div>
@@ -137,11 +134,41 @@
               <h3>Sticker Bundle · Set of 5</h3>
               <p class="shop-card-description">A five-sticker assortment for collecting, gifting, and decorating all the little things.</p>
               <div class="shop-card-meta"><span>5 waterproof stickers</span><span>Self-fulfilled</span></div>
-              <div class="shop-card-bottom"><span class="shop-price">Planned price: $20</span><span class="shop-draft-label">Stock to configure</span></div>
+              <div class="shop-card-bottom"><span class="shop-price">Planned price: $20</span><span class="shop-draft-label">View details ↗</span></div>
             </div>
-          </article>
+          </button></article>
         </div>
       </section>
+
+
+      <dialog class="artwork-dialog" id="shop-sunday-morning" aria-labelledby="shop-sunday-title">
+        <div class="artwork-dialog-inner">
+          <form method="dialog"><button class="artwork-close" aria-label="Close product details">×</button></form>
+          <div class="artwork-dialog-image"><img src="assets/DSC_0418_neutral-2.png" alt="Sunday Morning, original oil painting"></div>
+          <div class="artwork-dialog-copy"><div class="eyebrow">A singular studio original</div><h2 id="shop-sunday-title">Sunday Morning</h2><p class="artwork-meta">Oil on canvas · 5 × 7 inches</p><p>A personal favorite among my collection. Sunday Morning is reminiscent of early mornings spent with friends and family, the smell of coffee in the air and the soft pillowy bite of a fresh donut from the local bakery. From my brush to your eyes, I deliver to you my perspective of a well spent Sunday Morning.</p><p><strong>A singular original:</strong> this is the only original of its kind. Once it finds its home, this exact piece will not be recreated.</p><p class="artwork-meta">Price and availability to be confirmed.</p></div>
+        </div>
+      </dialog>
+      <dialog class="artwork-dialog" id="shop-bakers-dozen" aria-labelledby="shop-bakers-title">
+        <div class="artwork-dialog-inner">
+          <form method="dialog"><button class="artwork-close" aria-label="Close product details">×</button></form>
+          <div class="artwork-dialog-image"><img src="assets/Bakers Dozen Print.webp" alt="Baker's Dozen, original oil painting"></div>
+          <div class="artwork-dialog-copy"><div class="eyebrow">A singular studio original</div><h2 id="shop-bakers-title">Baker's Dozen</h2><p class="artwork-meta">Oil on canvas · 10 × 10 inches · November 2026</p><p>This painting is a throwback to my childhood. As many of my paintings are, this is an homage to those memories left behind by years of taxes, employment, and adult responsibilities. My best memories of a Saturday morning include meeting up with friends of the family at the local mom and pop donut shop. The colors reflecting back at me from inside the glass case, eager to taste the melting sweet flavor I woke up excited for. The way a fresh baked donut feels like a pillow of pure bliss with every bite.</p><p>This painting is made with that feeling in mind. From my memory to your eyes, a gift to all those who never stopped being curious.</p><p><strong>A singular original:</strong> this is the only original of its kind. Once it finds its home, this exact piece will not be recreated.</p><p class="artwork-meta">Price and availability to be confirmed.</p></div>
+        </div>
+      </dialog>
+      <dialog class="artwork-dialog" id="shop-studio-sticker" aria-labelledby="shop-sticker-title">
+        <div class="artwork-dialog-inner">
+          <form method="dialog"><button class="artwork-close" aria-label="Close product details">×</button></form>
+          <div class="artwork-dialog-image"><div class="sticker-placeholder-inner"><span><span class="placeholder-ornament">✦ ✧ ✦</span><strong>Sticker artwork</strong><small>Final product photograph coming soon</small></span></div></div>
+          <div class="artwork-dialog-copy"><div class="eyebrow">A little art to take along</div><h2 id="shop-sticker-title">Studio Sticker</h2><p class="artwork-meta">Waterproof vinyl · Single sticker</p><p>A small piece of studio whimsy for notebooks, water bottles, laptops, and all the everyday things that could use a little personality.</p><p>Final artwork, dimensions, and product photograph will be added before launch.</p><p class="artwork-meta">Planned price: $5 · Stock to be confirmed.</p></div>
+        </div>
+      </dialog>
+      <dialog class="artwork-dialog" id="shop-sticker-bundle" aria-labelledby="shop-bundle-title">
+        <div class="artwork-dialog-inner">
+          <form method="dialog"><button class="artwork-close" aria-label="Close product details">×</button></form>
+          <div class="artwork-dialog-image"><div class="sticker-placeholder-inner"><span><span class="placeholder-ornament">✦ ✧ ✦</span><strong>Sticker collection</strong><small>Five designs · Product photo coming soon</small></span></div></div>
+          <div class="artwork-dialog-copy"><div class="eyebrow">A little collection</div><h2 id="shop-bundle-title">Sticker Bundle · Set of 5</h2><p class="artwork-meta">Five waterproof vinyl stickers</p><p>A little collection of artful details for collecting, gifting, and decorating all the little things. The bundle brings five stickers together at a better value than purchasing them individually.</p><p>Final designs and product photograph will be added before launch.</p><p class="artwork-meta">Planned price: $20 · Stock to be confirmed.</p></div>
+        </div>
+      </dialog>
 
       <div class="shop-note"><strong>A note from the studio:</strong> This is a private design preview, not an active store. No products can be purchased from this page. Final photographs, prices, inventory, shipping settings, and checkout will be added and tested before launch.</div>
     </div>
