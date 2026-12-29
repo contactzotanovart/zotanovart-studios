@@ -1,0 +1,7 @@
+# Keep internal planning and server configuration out of public static assets.
+.square*
+order-emails.md
+shop-draft-notes.md
+square-setup.md
+wrangler.jsonc
+README.md
