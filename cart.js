@@ -128,15 +128,15 @@
     dialog.innerHTML = `
       <div class="cart-panel">
         <div class="cart-head">
-          <div><div class="eyebrow">A little collection</div><h2 id="cart-title">Your little collection</h2></div>
+          <div><div class="eyebrow">From the studio</div><h2 id="cart-title">Your shopping bag</h2></div>
           <button class="cart-close" type="button" aria-label="Close shopping bag">×</button>
         </div>
-        <div class="cart-empty" hidden><strong>Your bag is taking a little rest.</strong>Find something lovely in the shop and it'll appear here.</div>
+        <div class="cart-empty" hidden><strong>Your bag is empty.</strong>Explore the shop and add something that catches your eye.</div>
         <div class="cart-lines"></div>
         <div class="cart-footer">
           <div class="cart-summary"><span>Subtotal</span><strong class="cart-subtotal">$0.00</strong></div>
           <button class="cart-checkout" type="button" disabled>Checkout is coming soon</button>
-          <p class="cart-preview-note">Private shop preview: checkout and shipping aren't active yet. No payment will be taken.</p>
+          <p class="cart-preview-note">This is a private shop preview. Checkout and shipping are not active yet, and no payment will be taken.</p>
         </div>
       </div>`;
     document.body.appendChild(dialog);
