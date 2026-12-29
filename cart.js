@@ -78,9 +78,13 @@
       .cart-add:hover:not(:disabled){background:var(--fire)}
       .cart-add:disabled{border-color:#cdbba7;background:#eee4d7;color:#806f60;cursor:not-allowed}
       .cart-card-action{display:flex;align-items:center;justify-content:flex-end;margin-top:12px}
-      .cart-dialog{width:min(560px,calc(100vw - 28px));max-width:560px;max-height:88vh;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 25px 80px rgba(64,1,1,.3)}
-      .cart-dialog::backdrop{background:rgba(35,12,9,.65);backdrop-filter:blur(3px)}
-      .cart-panel{padding:24px}
+      .cart-dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(460px,100vw);max-width:100vw;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;padding:0;border:0;border-left:1px solid var(--line);border-radius:16px 0 0 16px;background:var(--paper);color:var(--ink);box-shadow:-18px 0 55px rgba(64,1,1,.22);overflow:auto}
+      .cart-dialog[open]{animation:cart-slide-in .24s ease-out}
+      .cart-dialog::backdrop{background:rgba(35,12,9,.48);backdrop-filter:blur(2px)}
+      @keyframes cart-slide-in{from{transform:translateX(32px);opacity:.7}to{transform:translateX(0);opacity:1}}
+      .cart-panel{box-sizing:border-box;display:flex;flex-direction:column;min-height:100%;padding:28px}
+      .cart-lines{flex:1}
+      .cart-footer{margin-top:auto}
       .cart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
       .cart-head h2{margin:0;color:var(--wine);font:500 2rem/1.15 'Playfair Display',serif}
       .cart-close{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--wine);font-size:1.45rem;cursor:pointer}
@@ -100,7 +104,8 @@
       .cart-preview-note{margin:12px 0 0;color:var(--muted);font-size:.75rem;line-height:1.5}
       .cart-dialog [hidden]{display:none!important}
       @media(max-width:850px){.cart-launch{margin:8px 0 0}}
-      @media(max-width:560px){.cart-panel{padding:18px}.cart-head h2{font-size:1.7rem}}
+      @media(max-width:560px){.cart-dialog{width:100vw;border-radius:0;border-left:0}.cart-panel{padding:22px 18px}.cart-head h2{font-size:1.7rem}}
+      @media(prefers-reduced-motion:reduce){.cart-dialog[open]{animation:none}}
     `;
     document.head.appendChild(style);
   }
