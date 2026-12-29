@@ -131,7 +131,7 @@
           <div><div class="eyebrow">From the studio</div><h2 id="cart-title">Your shopping bag</h2></div>
           <button class="cart-close" type="button" aria-label="Close shopping bag">×</button>
         </div>
-        <div class="cart-empty" hidden><strong>Your bag is empty.</strong>Explore the shop and add something that catches your eye.</div>
+        <div class="cart-empty" hidden><strong>Your bag is empty.</strong>Find something lovely in the shop and it'll appear here.</div>
         <div class="cart-lines"></div>
         <div class="cart-footer">
           <div class="cart-summary"><span>Subtotal</span><strong class="cart-subtotal">$0.00</strong></div>
