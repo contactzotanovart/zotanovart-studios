@@ -36,12 +36,12 @@
   }
 
   function subtotal() {
-    return cart.reduce((sum, item) => sum + products[item.sku].price * item.quantity, 0);
+    return cart.reduce((sum, item) => sum + (products[item.sku].price == null ? 0 : products[item.sku].price * item.quantity), 0);
   }
 
   function addItem(sku) {
     const product = products[sku];
-    if (!product || product.price == null) return;
+    if (!product) return;
     const existing = cart.find(item => item.sku === sku);
     if (existing) {
       if (product.maxQty && existing.quantity >= product.maxQty) return;
@@ -134,9 +134,9 @@
         <div class="cart-empty" hidden><strong>Your bag is empty.</strong>Find something lovely in the shop and it'll appear here.</div>
         <div class="cart-lines"></div>
         <div class="cart-footer">
-          <div class="cart-summary"><span>Subtotal</span><strong class="cart-subtotal">$0.00</strong></div>
-          <button class="cart-checkout" type="button" disabled>Checkout is coming soon</button>
-          <p class="cart-preview-note">This is a private shop preview. Checkout and shipping are not active yet, and no payment will be taken.</p>
+          <div class="cart-summary"><span>Subtotal <small>(priced items only)</small></span><strong class="cart-subtotal">$0.00</strong></div>
+          <button class="cart-checkout" type="button" disabled>Purchases are disabled in preview</button>
+          <p class="cart-preview-note">Your bag is fully interactive for testing. Original artwork prices are still to be confirmed, so they are not included in the subtotal. Checkout is disabled: no orders or payments can be placed.</p>
         </div>
       </div>`;
     document.body.appendChild(dialog);
@@ -189,7 +189,7 @@
               <button type="button" class="cart-remove" data-cart-action="remove" data-sku="${item.sku}">Remove</button>
             </div>
           </div>
-          <div class="cart-line-price">${money(product.price * item.quantity)}</div>
+          <div class="cart-line-price">${product.price == null ? 'Price to be confirmed' : money(product.price * item.quantity)}</div>
         </article>`;
     }).join('');
     dialog.querySelector('.cart-subtotal').textContent = money(subtotal());
@@ -207,10 +207,7 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'cart-add';
-      if (product.price == null) {
-        button.textContent = 'Price to be confirmed';
-        button.disabled = true;
-      } else {
+      {
         button.textContent = 'Add to bag';
         button.addEventListener('click', event => {
           event.stopPropagation();
@@ -236,10 +233,7 @@
       button.type = 'button';
       button.className = 'cart-add';
       button.style.marginTop = '8px';
-      if (product.price == null) {
-        button.textContent = 'Price to be confirmed';
-        button.disabled = true;
-      } else {
+      {
         button.textContent = 'Add to bag';
         button.addEventListener('click', () => addItem(sku));
       }
