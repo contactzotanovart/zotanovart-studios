@@ -102,6 +102,7 @@
       .cart-summary{display:flex;justify-content:space-between;gap:12px;padding:18px 0 6px;font-size:1rem}
       .cart-checkout{width:100%;margin-top:12px;padding:14px;border:0;border-radius:3px;background:var(--paprika);color:var(--paper);font:700 .78rem 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.65;cursor:not-allowed}
       .cart-preview-note{margin:12px 0 0;color:var(--muted);font-size:.75rem;line-height:1.5}
+      .cart-checkout-error{margin:10px 0 0;color:#9b2c1f;font-size:.8rem;line-height:1.45}
       .cart-dialog [hidden]{display:none!important}
       @media(max-width:850px){.cart-launch{margin:8px 0 0}}
       @media(max-width:560px){.cart-dialog{width:100vw;border-radius:0;border-left:0}.cart-panel{padding:22px 18px}.cart-head h2{font-size:1.7rem}}
@@ -135,11 +136,47 @@
         <div class="cart-lines"></div>
         <div class="cart-footer">
           <div class="cart-summary"><span>Subtotal <small>(priced items only)</small></span><strong class="cart-subtotal">$0.00</strong></div>
-          <button class="cart-checkout" type="button" disabled>Purchases are disabled in preview</button>
-          <p class="cart-preview-note">Your bag is fully interactive for testing. Original artwork prices are still to be confirmed, so they are not included in the subtotal. Checkout is disabled: no orders or payments can be placed.</p>
+          <button class="cart-checkout" type="button" disabled aria-describedby="cart-checkout-note">Square Sandbox checkout is not configured</button>
+          <p class="cart-preview-note" id="cart-checkout-note">Checkout is being prepared. Original paintings are not available for purchase yet; only confirmed sticker products can be checked out once Sandbox testing is enabled.</p>
+          <p class="cart-checkout-error" role="alert" hidden></p>
         </div>
       </div>`;
     document.body.appendChild(dialog);
+    const checkoutButton = dialog.querySelector('.cart-checkout');
+    const checkoutError = dialog.querySelector('.cart-checkout-error');
+    checkoutButton.addEventListener('click', async () => {
+      if (checkoutButton.disabled) return;
+      const eligible = cart.filter(item => item.sku === 'STICKER-SINGLE-TBD' || item.sku === 'STICKER-BUNDLE-5');
+      if (!eligible.length || eligible.length !== cart.length) {
+        checkoutError.hidden = false;
+        checkoutError.textContent = 'Original paintings are not available for checkout yet. Please remove them from your bag.';
+        return;
+      }
+      checkoutButton.disabled = true;
+      checkoutButton.textContent = 'Preparing secure checkout…';
+      checkoutError.hidden = true;
+      try {
+        const response = await fetch('/api/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: eligible.map(item => ({ sku: item.sku, quantity: item.quantity })) })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.checkoutUrl) throw new Error(result.error || 'Checkout could not be started.');
+        window.location.assign(result.checkoutUrl);
+      } catch (error) {
+        checkoutError.hidden = false;
+        checkoutError.textContent = error.message || 'Checkout is temporarily unavailable.';
+        checkoutButton.disabled = false;
+        checkoutButton.textContent = 'Try secure checkout again';
+      }
+    });
+    fetch('/api/checkout-status').then(response => response.ok ? response.json() : null).then(status => {
+      if (status && status.ready) {
+        checkoutButton.disabled = false;
+        checkoutButton.textContent = 'Continue to secure checkout';
+      }
+    }).catch(() => {});
     dialog.querySelector('.cart-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
       if (event.target === dialog) dialog.close();
