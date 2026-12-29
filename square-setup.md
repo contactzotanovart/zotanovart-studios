@@ -1,38 +1,35 @@
 # Square Sandbox integration — preview branch
 
-This is an implementation scaffold for the private `shop-draft-preview` branch only.
+## Completed in the preview branch
 
-## Current status
-
-- `square-worker.js` contains a server-side Square Checkout API handler.
-- The handler defaults to Sandbox and uses server-side product prices; it never accepts prices from the browser.
+- Added `square-worker.js`, a Cloudflare Worker entry point for Square-hosted checkout.
+- Updated `wrangler.jsonc` to route `/api/*` through the Worker while serving the static site through the `ASSETS` binding.
+- Connected the browser cart to `POST /api/checkout`.
+- Added `GET /api/checkout-status`; the checkout button stays disabled unless the Sandbox Worker is fully configured and explicitly enabled.
+- The Worker calculates prices server-side and does not trust browser-supplied prices.
 - Only the two sticker SKUs are allowlisted. Original paintings are intentionally excluded until availability and prices are confirmed.
-- Checkout is fail-closed: it returns "Checkout is not enabled yet" unless `SQUARE_CHECKOUT_ENABLED=true`.
-- The handler requests a shipping address from Square Checkout.
-- No Square token is stored in this repository.
-- This file is not yet wired into Wrangler or deployed. The existing browser cart remains a preview and cannot create orders.
+- The Worker is locked to Square Sandbox and refuses production environment configuration.
+- No access token or other secret is stored in GitHub.
 
-## Cloudflare Worker configuration required before testing
+## Cloudflare configuration still required
 
-Configure the preview Worker with:
+In the preview Worker only, configure:
 
-- Entry point: `square-worker.js`
-- Static assets directory: repository root, bound as `ASSETS`
-- Worker-first route: `/api/*`
+- Entry point from the committed Wrangler config: `square-worker.js`
+- Static assets binding: `ASSETS` (repository root)
 - Secret: `SQUARE_ACCESS_TOKEN` (Sandbox access token only)
 - Variable: `SQUARE_LOCATION_ID` (Sandbox location ID)
 - Variable: `SQUARE_ENVIRONMENT=sandbox`
-- Variable: `SQUARE_CHECKOUT_ENABLED=false` until the cart UI and test process are ready
-- Variable: `ALLOWED_ORIGINS` set to the exact preview origin, e.g. `https://shop-draft-preview-zotanovart-studios.contact-zotanovart.workers.dev`
+- Variable: `SQUARE_CHECKOUT_ENABLED=false` until the remaining launch decisions and Sandbox test plan are ready
+- Variable: `ALLOWED_ORIGINS` = `https://shop-draft-preview-zotanovart-studios.contact-zotanovart.workers.dev`
 
-Never put access tokens in GitHub, HTML, JavaScript delivered to browsers, or chat.
+Do not put access tokens in GitHub, HTML, browser JavaScript, or chat.
 
-## Still required before enabling checkout
+## Still required before enabling Sandbox checkout
 
-1. Wire the Worker entry point and asset binding in the preview deployment configuration.
-2. Connect the cart's checkout button to `POST /api/checkout` and redirect only to the returned Square-hosted URL.
-3. Confirm sticker inventory and whether the $5 / $20 planned prices are final.
-4. Decide shipping charges. The current handler asks Square to collect a shipping address but does not calculate or charge shipping.
-5. Add and verify Square payment webhooks before sending order confirmations or treating a redirect as proof of payment.
-6. Test successful, cancelled, declined, duplicate/retried, and invalid-cart scenarios in Sandbox.
-7. Keep production credentials, production environment, and the live site untouched until separately approved.
+1. Confirm sticker prices ($5 single / $20 bundle) and actual inventory.
+2. Decide shipping charges. The Worker currently requests a shipping address but does not calculate or charge shipping.
+3. Configure the preview Worker variables/secrets and verify the preview deployment.
+4. Review Square Sandbox payment-link behavior and test successful, cancelled, declined, invalid-cart, and repeated-click scenarios.
+5. Configure payment webhooks before treating a return/redirect as proof of payment or sending order confirmation emails.
+6. Keep production credentials, production environment, and the live site untouched until separately approved.
