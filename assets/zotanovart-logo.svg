@@ -1,11 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" role="img" aria-labelledby="title desc">
 <title id="title">Zotanovart Studios</title>
-<desc id="desc">Orange donut ring beside Zotanovart Studios in bold Bookman serif lettering.</desc>
-<defs><radialGradient id="donut" cx="34%" cy="28%" r="75%"><stop offset="0" stop-color="#f59a3d"/><stop offset="1" stop-color="#df741b"/></radialGradient></defs>
-<circle cx="83" cy="155" r="72" fill="url(#donut)"/>
-<circle cx="83" cy="155" r="31" fill="#fbf1df"/>
-<circle cx="83" cy="155" r="68" fill="none" stroke="#f9b36d" stroke-width="2.8" opacity=".75"/>
-<g fill="#470000" font-family="'Bookman Old Style','URW Bookman',Georgia,serif" font-size="85" font-weight="bold" letter-spacing="-1.8">
-<text x="174" y="127">Zotanovart</text>
-<text x="174" y="255">Studios</text>
-</g></svg>
+<desc id="desc">Arched burgundy Zotanovart lettering with a paprika arch and gold star, above Studios in rust lettering.</desc>
+<defs>
+  <linearGradient id="arch" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bf4a17"/><stop offset=".5" stop-color="#d06a25"/><stop offset="1" stop-color="#a93612"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4d88a"/><stop offset=".48" stop-color="#c18a24"/><stop offset="1" stop-color="#f0ca69"/></linearGradient>
+</defs>
+<path d="M78 82 Q300 -15 522 82" fill="none" stroke="url(#arch)" stroke-width="5" stroke-linecap="round"/>
+<path d="M300 13 L310 42 L339 52 L310 62 L300 91 L290 62 L261 52 L290 42 Z" fill="url(#gold)" stroke="#a66e17" stroke-width="2"/>
+<text x="300" y="139" text-anchor="middle" fill="#730c02" font-family="'Yeseva One',Georgia,serif" font-size="79" letter-spacing="-2">Zotanovart</text>
+<text x="300" y="195" text-anchor="middle" fill="#bf4a17" font-family="Georgia,serif" font-size="31" letter-spacing="9">STUDIOS</text>
+<path d="M115 184 H202 M398 184 H485" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+</svg>
