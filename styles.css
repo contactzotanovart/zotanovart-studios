@@ -165,6 +165,8 @@ nav a:hover:after,nav a.active:after{width:22px}
 .footer p,.footer a{color:#ead2b7;font-size:.86rem}
 .footer-links{display:grid;gap:5px}
 .copyright{border-top:1px solid #8e5d4c;margin-top:30px;padding-top:16px;color:#d1a990;font-size:.72rem}
+.footer-scripture{text-align:center;margin-top:18px;color:#f6c28d;font:italic 500 1rem 'Playfair Display',serif;letter-spacing:.025em}
+.footer-scripture cite{display:block;margin-top:5px;color:#d1a990;font:normal 600 .7rem 'Lato',sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .footer-flourish{text-align:center;color:#f6c28d;font-size:1.15rem;letter-spacing:.35em;margin-top:28px;line-height:1.5}
 .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px}
 .contact-box{
